@@ -38,11 +38,11 @@ button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
 .top h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.6;flex:1}
 .top h1 small{display:block;font-size:15px;font-family:"Noto Naskh Arabic";color:#ffe9a8;line-height:1.4}
 .stars{background:var(--sun);color:#2a2000;border-radius:40px;padding:6px 16px;font-weight:700;font-size:22px;white-space:nowrap;box-shadow:0 4px 0 #c99712}
-.tabs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
 .tabs button{background:rgba(255,255,255,.12);color:#fff;border-radius:18px;padding:8px 4px;font-size:16px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;line-height:1.3}
 .tabs button span{font-size:26px}
 .tabs button[aria-selected=true]{background:var(--sun);color:#2a2000;box-shadow:0 4px 0 #c99712}
-@media(max-width:480px){.tabs button{font-size:14px}}
+@media(max-width:480px){.tabs button{font-size:13px;padding:6px 2px}.tabs button span{font-size:21px}}
 </style>
 <header class="top">
 <svg class="sky" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -58,6 +58,7 @@ button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
   <button data-v="letters" aria-selected="true"><span>ا ب</span>حروف</button>
   <button data-v="forms"><span>ـبـ</span>شکلیں</button>
   <button data-v="words"><span>قال</span>الفاظ</button>
+  <button data-v="harakat"><span class="ar">بَ بِ</span>حرکات</button>
   <button data-v="games"><span>🎮</span>کھیل</button>
   <button data-v="prize"><span>🏆</span>انعام</button>
  </nav>
@@ -162,6 +163,47 @@ button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
    <button class="btn sun" id="readSlow">🐢 آہستہ پڑھو</button>
   </div>
   <div class="pieces ar" id="pieces"></div>
+ </div>
+</section>
+
+<style>
+.hkTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:stretch}
+@media(max-width:600px){.hkTop{grid-template-columns:minmax(0,1fr)}}
+.hkInfo{background:var(--sky);color:#fff;border-radius:28px;padding:16px;text-align:center}
+.hkInfo .mk{font-size:110px;line-height:1.25;color:var(--sun);font-weight:700}
+.hkInfo b{display:block;font-size:24px}
+.hkInfo p{margin:4px 0 0;font-size:17px;color:#e6e3ff}
+.cmp{background:var(--card);border-radius:28px;padding:14px;box-shadow:0 7px 0 var(--line);text-align:center}
+.cmp .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.cmp .row3 button{background:#fff3c4;color:#23245e;border-radius:22px;font-size:clamp(64px,13vw,96px);font-weight:700;line-height:1.5;box-shadow:0 6px 0 #e9c45a}
+.cmp .row3 button.cur{background:var(--coral);color:#fff;box-shadow:0 6px 0 #c24646}
+.cmp .row3 small{display:block;font-size:15px;line-height:1.2;font-family:"Noto Naskh Arabic"}
+.hkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:16px}
+.hkGrid button{background:var(--card);border:2px solid var(--line);border-radius:16px;font-size:42px;font-weight:700;min-height:86px;line-height:1.7}
+.hkGrid button.on{border-color:var(--coral);background:#ffe8e8;color:#23245e}
+.hkWords{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hkWords button{background:var(--card);border:2px solid var(--line);border-radius:20px;font-size:40px;font-weight:700;padding:0 18px;min-height:76px;line-height:1.8}
+.hkWords button small{display:block;font-size:14px;line-height:1.2;color:var(--soft);font-weight:400}
+#hkGame[hidden]{display:none}
+</style>
+<section class="view" id="v-harakat" hidden>
+ <p class="hint">حرکت کا مطلب ہے حرف پر لگی چھوٹی سی علامت — یہ بتاتی ہے کہ حرف کو کیسے بولنا ہے۔ ایک علامت چنیں:</p>
+ <div class="chips" id="hkChips"></div>
+ <div class="hkTop">
+  <div class="hkInfo"><div class="mk ar" id="hkMark"></div><b class="ur" id="hkName"></b><p id="hkHint"></p></div>
+  <div class="cmp"><div class="ur" style="font-size:19px">ایک حرف — تین آوازیں! ٹیپ کر کے سنو</div><div class="row3 ar" id="hkCmp"></div></div>
+ </div>
+ <div class="hkGrid ar" id="hkGrid"></div>
+ <div class="card2" style="text-align:center">
+  <h3 class="ur">ملا کر پڑھو 📖</h3>
+  <div class="hkWords ar" id="hkWords"></div>
+ </div>
+ <div class="row" style="margin-top:18px"><button class="btn coral" id="hkPlay">🎯 سن کر پہچانو (کھیل)</button></div>
+ <div class="arena" id="hkGame" hidden style="margin-top:14px">
+  <div class="ghead"><button class="btn" id="hkClose">✖ بند</button><div class="dots" id="hkDots"></div><button class="btn sun" id="hkRep">🔊 پھر سنو</button></div>
+  <p class="q ur">سنو! کون سی آواز تھی؟</p>
+  <div class="opts ar" id="hkOpts"></div>
+  <div class="fb" id="hkFb" aria-live="polite"></div>
  </div>
 </section>
 
@@ -410,6 +452,50 @@ function overlay(e,t,p,btns){$('oE').textContent=e;$('oT').textContent=t;$('oP')
 // ---- break reminder after 10 minutes ----
 setInterval(()=>{if(document.visibilityState==='visible')overlay('🧃','تھوڑا آرام کر لو!','تم نے 10 منٹ خوب محنت کی۔ پانی پیو، تھوڑا گھومو، پھر واپس آنا۔',[['میں واپس آ گیا!','teal',null]])},10*60*1000);
 
+// ---- harakat (زبر زیر پیش تنوین) ----
+const HK=[
+ {m:'\u064E',n:'زبر (فتحہ)',h:'حرف کے اوپر چھوٹی ترچھی لکیر۔ منہ کھول کر "اَ" کی آواز: بَ = "بَ"',g:0},
+ {m:'\u0650',n:'زیر (کسرہ)',h:'حرف کے نیچے چھوٹی لکیر۔ "اِ" کی آواز: بِ = "بِ"',g:0},
+ {m:'\u064F',n:'پیش (ضمہ)',h:'حرف کے اوپر چھوٹا سا واؤ۔ ہونٹ گول کر کے "اُ" کی آواز: بُ = "بُ"',g:0},
+ {m:'\u064B',n:'دو زبر (تنوین)',h:'دو زبر = زبر کے ساتھ "ن" کی آواز: بً = "بَن"',g:1},
+ {m:'\u064D',n:'دو زیر (تنوین)',h:'دو زیر = زیر کے ساتھ "ن" کی آواز: بٍ = "بِن"',g:1},
+ {m:'\u064C',n:'دو پیش (تنوین)',h:'دو پیش = پیش کے ساتھ "ن" کی آواز: بٌ = "بُن"',g:1}];
+const HKW=[
+ [['كَتَبَ','لکھا'],['ذَهَبَ','گیا'],['جَلَسَ','بیٹھا'],['فَتَحَ','کھولا']],
+ [['عَلِمَ','جانا'],['سَمِعَ','سنا'],['شَرِبَ','پیا'],['فَرِحَ','خوش ہوا']],
+ [['كُتِبَ','لکھا گیا'],['خُلِقَ','پیدا کیا گیا'],['جُعِلَ','بنایا گیا'],['فُتِحَ','کھولا گیا']],
+ [['بَابًا','دروازہ'],['قَلَمًا','قلم'],['كِتَابًا','کتاب'],['نُورًا','روشنی']],
+ [['بَابٍ','دروازہ'],['قَلَمٍ','قلم'],['كِتَابٍ','کتاب'],['بَيْتٍ','گھر']],
+ [['بَابٌ','دروازہ'],['قَلَمٌ','قلم'],['كِتَابٌ','کتاب'],['نُورٌ','روشنی']]];
+const HKL=L.filter(x=>x[0]!=='ء').map(x=>x[0]);
+let hkMode=0,hkLetter='ب';
+const hkBase=(ch,k)=>ch==='ا'?(HK[k].m==='\u0650'||HK[k].m==='\u064D'?'إ':'أ'):ch;
+const hkShow=(ch,k)=>hkBase(ch,k)+HK[k].m;
+const hkSay=(ch,k)=>hkShow(ch,k)+(HK[k].m==='\u064B'&&ch!=='ا'?'ا':'');
+function renderHk(){const k=hkMode,g=HK[k].g*3;
+ $('hkChips').innerHTML=HK.map((x,i)=>`<button class="chip" aria-pressed="${i===k}" data-i="${i}"><b class="ar">${hkShow('ب',i)}</b> ${x.n}</button>`).join('');
+ $('hkChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{hkMode=+b.dataset.i;renderHk();speak(hkSay(hkLetter,hkMode))});
+ $('hkMark').textContent='\u25CC'+HK[k].m;$('hkName').textContent=HK[k].n;$('hkHint').textContent=HK[k].h;
+ $('hkCmp').innerHTML=[g,g+1,g+2].map(i=>`<button class="${i===k?'cur':''}" data-i="${i}">${hkShow(hkLetter,i)}<small>${HK[i].n.split(' (')[0]}</small></button>`).join('');
+ $('hkCmp').querySelectorAll('button').forEach(b=>b.onclick=()=>speak(hkSay(hkLetter,+b.dataset.i)));
+ $('hkGrid').innerHTML=HKL.map(ch=>`<button class="${ch===hkLetter?'on':''}" data-c="${ch}">${hkShow(ch,k)}</button>`).join('');
+ $('hkGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{hkLetter=b.dataset.c;speak(hkSay(hkLetter,hkMode));renderHk()});
+ $('hkWords').innerHTML=HKW[k].map(w=>`<button data-w="${w[0]}">${w[0]}<small class="ur">${w[1]}</small></button>`).join('');
+ $('hkWords').querySelectorAll('button').forEach(b=>b.onclick=()=>speak(b.dataset.w,.6))}
+// listening game: same letter, which haraka?
+let hq=0,hhits=0,hAns=null,hFirst=true;
+function hkDots(){$('hkDots').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<hq?'ok':i===hq?'now':''}"></i>`).join('')}
+function hkNext(){if(hq>=5){hkDots();confetti();tone([523,659,784,1047],.14);overlay('🏆','شاباش'+nm()+'!',`تم نے 5 میں سے ${hhits} آوازیں پہلی بار میں پہچان لیں!`,[['ایک اور کھیلو','sun',()=>{hq=0;hhits=0;hkNext()}],['تھوڑا آرام','',()=>{$('hkGame').hidden=true}]]);return}
+ hkDots();hFirst=true;$('hkFb').textContent='';const g=HK[hkMode].g*3;const ch=rnd(HKL);const k=g+Math.floor(Math.random()*3);hAns={ch,k};
+ $('hkOpts').innerHTML=shuf([g,g+1,g+2]).map(i=>`<button data-i="${i}">${hkShow(ch,i)}</button>`).join('');
+ $('hkOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===hAns.k;
+  if(ok){b.classList.add('right');good();if(hFirst){hhits++;addStar()}hq++;$('hkFb').style.color='var(--teal)';$('hkFb').textContent=rnd(PRAISE)+(hFirst?' ⭐':'');$('hkOpts').querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(hkNext,1400)}
+  else{hFirst=false;soft();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('hkFb').style.color='var(--coral)';$('hkFb').textContent='کوئی بات نہیں! غور سے سنو 🙂';setTimeout(()=>speak(hkSay(hAns.ch,hAns.k)),500)}});
+ setTimeout(()=>speak(hkSay(ch,k)),300)}
+$('hkPlay').onclick=()=>{hq=0;hhits=0;$('hkGame').hidden=false;$('hkGame').scrollIntoView({behavior:'smooth',block:'center'});hkNext()};
+$('hkClose').onclick=()=>{$('hkGame').hidden=true};
+$('hkRep').onclick=()=>hAns&&speak(hkSay(hAns.ch,hAns.k));
+
 // ---- prize ----
 const STK=['🦁','🚀','🌈','🐢','🍦','🦋','⚽','🐬','🏰','🎨','🦄','🌟','🚂','🍉','🐼','🏆'];
 function renderPrize(){$('pStars').textContent=S.stars;const got=Math.floor(S.stars/5),r=S.stars%5;
@@ -422,7 +508,7 @@ $('nameSave').onclick=()=>{S.name=$('nameIn').value.trim().slice(0,20);save();re
 $('resetBtn').onclick=()=>overlay('❓','ستارے صفر کریں؟','سارے ستارے اور اسٹیکر ختم ہو جائیں گے۔',[['ہاں، صفر کریں','coral',()=>{S.stars=0;save();$('starN').textContent=0;renderPrize()}],['نہیں','',null]]);
 
 $('nameIn').value=S.name;$('starN').textContent=S.stars;
-renderChips();renderLetter();renderForms();renderWords();renderPrize();renderPrize.ready=true;
+renderChips();renderLetter();renderForms();renderWords();renderHk();renderPrize();renderPrize.ready=true;
 }
 </script>
 </body>
