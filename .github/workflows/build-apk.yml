@@ -12,18 +12,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
 
-      - uses: android-actions/setup-android@v3
+      - name: Point Gradle to Android SDK
+        run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
       - name: Install packages
         run: npm ci
