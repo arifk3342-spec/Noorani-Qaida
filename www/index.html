@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>میرا نورانی قاعدہ</title>
+<style>
+@font-face{font-family:"Noto Naskh Arabic";font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Naskh Arabic";font-weight:600;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Naskh Arabic";font-weight:700;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Nastaliq Urdu";font-weight:600;font-display:swap;src:url(fonts/noto-nastaliq-urdu-arabic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Nastaliq Urdu";font-weight:700;font-display:swap;src:url(fonts/noto-nastaliq-urdu-arabic-700-normal.woff2) format("woff2")}
+</style>
+<style>
+/* VOICE: warm, playful, patient — a kind teacher for an 8-year-old
+   IDEA: a qaida book under a night sky; each letter is a little card you tap and hear
+   PICTURE: the huge tappable letter card, with a picture and word below it
+   COLOUR and TYPE: deep indigo sky, sunny yellow, coral for touch, teal for "correct"; Naskh for Arabic, Nastaliq for Urdu headings
+   LAYOUT: one column, big 56px+ targets, short rounds, nothing small */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ea,#13153a);--card:light-dark(#ffffff,#1f2257);--ink:light-dark(#1d1b3a,#f5f2ff);--soft:light-dark(#6b6790,#b9b5e0);--sky:#23245e;--sun:#ffc93c;--coral:#ff6b6b;--teal:#14a38b;--line:light-dark(#f0e3c4,#2f3375)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Noto Naskh Arabic",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl}
+.ur{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2}
+button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(3vw,12px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);color:#fff;position:relative;overflow:hidden;padding:14px 0 18px}
+.top svg.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.toprow{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.6;flex:1}
+.top h1 small{display:block;font-size:15px;font-family:"Noto Naskh Arabic";color:#ffe9a8;line-height:1.4}
+.stars{background:var(--sun);color:#2a2000;border-radius:40px;padding:6px 16px;font-weight:700;font-size:22px;white-space:nowrap;box-shadow:0 4px 0 #c99712}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.tabs button{background:rgba(255,255,255,.12);color:#fff;border-radius:18px;padding:8px 4px;font-size:16px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.tabs button span{font-size:26px}
+.tabs button[aria-selected=true]{background:var(--sun);color:#2a2000;box-shadow:0 4px 0 #c99712}
+@media(max-width:480px){.tabs button{font-size:14px}}
+</style>
+<header class="top">
+<svg class="sky" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="90" cy="60" r="38" fill="#ffe28a"/><circle cx="108" cy="50" r="34" fill="#23245e"/>
+<g fill="#fff" opacity=".8"><circle cx="220" cy="30" r="2.5"/><circle cx="330" cy="80" r="1.8"/><circle cx="460" cy="25" r="2.2"/><circle cx="560" cy="70" r="1.6"/><circle cx="690" cy="35" r="2.6"/><circle cx="760" cy="120" r="1.8"/><circle cx="170" cy="140" r="1.6"/><circle cx="400" cy="160" r="2"/></g>
+</svg>
+<div class="wrap">
+ <div class="toprow">
+  <h1 class="ur">میرا نورانی قاعدہ <small id="hello">آؤ مل کر عربی کے حروف سیکھیں!</small></h1>
+  <div class="stars" aria-live="polite">⭐ <span id="starN">0</span></div>
+ </div>
+ <nav class="tabs" role="tablist">
+  <button data-v="letters" aria-selected="true"><span>ا ب</span>حروف</button>
+  <button data-v="forms"><span>ـبـ</span>شکلیں</button>
+  <button data-v="words"><span>قال</span>الفاظ</button>
+  <button data-v="games"><span>🎮</span>کھیل</button>
+  <button data-v="prize"><span>🏆</span>انعام</button>
+ </nav>
+</div>
+</header>
+<div id="voiceNote" class="wrap" hidden style="margin-top:10px;background:#ffe3e3;color:#7a1010;border-radius:14px;padding:10px 14px;font-size:15px">
+ اس فون/کمپیوٹر میں عربی آواز نہیں ملی۔ فون کی <b>Settings → Text-to-speech</b> میں جا کر <b>Arabic</b> زبان ڈاؤن لوڈ کریں، پھر ایپ دوبارہ کھولیں۔ <button id="voiceFix" hidden style="background:#7a1010;color:#fff;border-radius:12px;padding:6px 14px;margin-top:6px">عربی آواز انسٹال کریں</button>
+</div>
+
+<main class="wrap" style="padding-block:18px 60px">
+
+<style>
+.view[hidden]{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:4px 14px;font-size:16px;min-height:48px}
+.chip b{font-size:22px;letter-spacing:4px}
+.chip[aria-pressed=true]{border-color:var(--coral);background:var(--coral);color:#fff}
+.hint{color:var(--soft);font-size:15px;margin:0 0 10px}
+.big{background:var(--card);border-radius:32px;padding:18px;box-shadow:0 8px 0 var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:600px){.big{grid-template-columns:minmax(0,1fr)}}
+.letterBtn{background:linear-gradient(160deg,#fff3c4,#ffd76a);color:#23245e;border-radius:28px;aspect-ratio:1/1;width:100%;max-height:340px;display:grid;place-items:center;font-size:clamp(130px,30vw,220px);font-weight:700;line-height:1;box-shadow:inset 0 -10px 0 rgba(0,0,0,.08);position:relative}
+.letterBtn .nm{position:absolute;bottom:10px;font-size:22px;background:#23245e;color:#fff;border-radius:20px;padding:0 14px;line-height:1.8}
+.letterBtn.bounce{animation:bounce .5s}
+@keyframes bounce{30%{transform:scale(1.08) rotate(-3deg)}60%{transform:scale(.97)}}
+.pic{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pic .emo{font-size:clamp(80px,16vw,120px);line-height:1.1;background:none}
+.pic .word{font-size:40px;font-weight:700;background:var(--bg);border-radius:20px;padding:0 20px;min-height:56px}
+.pic .mean{color:var(--soft);font-size:17px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btn{background:var(--sky);color:#fff;border-radius:20px;padding:8px 20px;min-height:56px;font-size:18px;font-weight:700;box-shadow:0 4px 0 #11123a}
+.btn.sun{background:var(--sun);color:#2a2000;box-shadow:0 4px 0 #c99712}
+.btn.coral{background:var(--coral);box-shadow:0 4px 0 #c24646}
+.btn.teal{background:var(--teal);box-shadow:0 4px 0 #0b6d5c}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:16px}
+.mini button{background:var(--card);border:2px solid var(--line);border-radius:16px;font-size:36px;font-weight:700;min-height:70px;line-height:1.2}
+.mini button.on{border-color:var(--coral);background:#ffe8e8;color:#23245e}
+.talk{display:none;text-align:center;margin-top:12px;font-size:20px}
+.talk.show{display:block;animation:bounce .6s}
+</style>
+<section class="view" id="v-letters">
+ <p class="hint">کون سا سبق؟ (ایک دن میں ایک سبق کافی ہے)</p>
+ <div class="chips" id="groupChips"></div>
+ <div class="big">
+  <button class="letterBtn ar" id="bigL" aria-label="حرف سنیں"></button>
+  <div class="pic">
+   <button class="emo" id="bigEmo" aria-label="تصویر"></button>
+   <button class="word ar" id="bigWord"></button>
+   <div class="mean" id="bigMean"></div>
+  </div>
+ </div>
+ <div class="row">
+  <button class="btn" id="prevL">→ پچھلا</button>
+  <button class="btn teal" id="sayIt">🗣️ اب میں بولوں!</button>
+  <button class="btn" id="nextL">اگلا ←</button>
+ </div>
+ <div class="talk ur" id="talkMsg"></div>
+ <div class="mini" id="miniGrid"></div>
+</section>
+
+<style>
+.forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.forms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fcard{background:var(--card);border-radius:24px;padding:10px;text-align:center;box-shadow:0 6px 0 var(--line)}
+.fcard .f{font-size:clamp(70px,14vw,110px);font-weight:700;line-height:1.5;color:#23245e;background:#fff3c4;border-radius:18px;display:block;width:100%}
+.fcard .t{font-size:17px;font-weight:700;margin-top:6px}
+.fcard .ex{font-size:30px;line-height:1.6}
+.fcard .ex .hl{color:var(--coral)}
+.note{background:#e6f7f3;color:#0b5c4e;border-radius:16px;padding:10px 14px;margin-top:14px;font-size:16px}
+</style>
+<section class="view" id="v-forms" hidden>
+ <p class="hint">جب حروف آپس میں ملتے ہیں تو ان کی شکل تھوڑی بدل جاتی ہے۔ ایک حرف چنیں:</p>
+ <div class="mini" id="formPick" style="margin-top:0;margin-bottom:16px"></div>
+ <div class="forms" id="formCards"></div>
+ <div class="note" id="formNote" hidden></div>
+</section>
+
+<style>
+.wshow{background:var(--card);border-radius:32px;padding:16px;box-shadow:0 8px 0 var(--line);text-align:center}
+.wbig{font-size:clamp(90px,22vw,170px);font-weight:700;line-height:1.6;background:none;display:block;width:100%}
+.wbig span{transition:color .3s,background .3s;border-radius:12px}
+.wbig.plain span{color:var(--ink)!important}
+.wbig span.flash{background:#fff3c4}
+.wmeta{font-size:20px;color:var(--soft)}
+.pieces{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px;min-height:96px}
+.pieces button{font-size:56px;font-weight:700;background:var(--bg);border-radius:20px;width:90px;min-height:90px;line-height:1.4;animation:pop .45s backwards}
+.pieces button small{display:block;font-size:14px;line-height:1.2;color:var(--soft);font-weight:400}
+@keyframes pop{from{transform:translateY(-40px) scale(.4);opacity:0}}
+.wlist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.wlist button{background:var(--card);border:2px solid var(--line);border-radius:18px;font-size:28px;font-weight:700;padding:0 14px;min-height:56px}
+.wlist button[aria-pressed=true]{border-color:var(--coral);background:var(--coral);color:#fff}
+</style>
+<section class="view" id="v-words" hidden>
+ <p class="hint">لفظ پر ٹیپ کریں تو پورا لفظ بولے گا۔ "حروف الگ کرو" دبائیں اور دیکھیں یہ لفظ کن حروف سے بنا ہے۔</p>
+ <div class="wlist ar" id="wordList"></div>
+ <div class="wshow">
+  <div class="wmeta" id="wEmo" style="font-size:54px;line-height:1.2"></div>
+  <button class="wbig ar" id="wBig" aria-label="لفظ سنیں"></button>
+  <div class="wmeta" id="wMean"></div>
+  <div class="row">
+   <button class="btn coral" id="splitBtn">✂️ حروف الگ کرو</button>
+   <button class="btn sun" id="readSlow">🐢 آہستہ پڑھو</button>
+  </div>
+  <div class="pieces ar" id="pieces"></div>
+ </div>
+</section>
+
+<style>
+.gpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.gpick{grid-template-columns:minmax(0,1fr)}}
+.gcard{background:var(--card);border-radius:28px;padding:16px;box-shadow:0 7px 0 var(--line);text-align:center;font-size:18px}
+.gcard .e{font-size:64px;display:block;line-height:1.3}
+.gcard b{display:block;font-size:22px}
+.gcard small{color:var(--soft);font-size:15px}
+.arena{background:var(--card);border-radius:32px;padding:14px;box-shadow:0 8px 0 var(--line);text-align:center;position:relative}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--line)}.dots i.ok{background:var(--teal)}.dots i.now{background:var(--sun)}
+.q{font-size:22px;margin:6px 0}
+.sky2{position:relative;height:340px;background:linear-gradient(#bfe6ff,#e9f7ff);border-radius:24px;overflow:hidden}
+.ball{position:absolute;bottom:30px;width:96px;height:118px;border-radius:50% 50% 48% 48%;font-size:56px;font-weight:700;color:#fff;display:grid;place-items:center;line-height:1;animation:bob 2.6s ease-in-out infinite;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12)}
+.ball::after{content:"";position:absolute;bottom:-46px;left:50%;width:2px;height:46px;background:#7a8aa0}
+@keyframes bob{50%{transform:translateY(-70px)}}
+.ball.popd{animation:burst .35s forwards}
+@keyframes burst{to{transform:scale(1.7);opacity:0}}
+.shake{animation:shake .4s!important}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.opts button{background:#fff3c4;color:#23245e;border-radius:24px;font-size:72px;font-weight:700;min-height:120px;line-height:1.3;box-shadow:0 6px 0 #e9c45a}
+.opts button.right{background:var(--teal);color:#fff;box-shadow:0 6px 0 #0b6d5c}
+.target{font-size:80px;font-weight:700;color:var(--coral);line-height:1.3}
+.fword{font-size:clamp(90px,22vw,160px);font-weight:700;line-height:1.7}
+.fword button{background:none;font-size:inherit;font-weight:inherit;padding:0;line-height:inherit;border-radius:14px}
+.fword button.right{background:#c9f2e9;color:var(--teal)}
+.fb{min-height:44px;font-size:22px;font-weight:700}
+</style>
+<section class="view" id="v-games" hidden>
+ <div id="gameMenu">
+  <p class="hint">ہر کھیل میں صرف 5 سوال ہیں — جلدی ختم، اور ہر صحیح جواب پر ایک ⭐!</p>
+  <div class="gpick">
+   <button class="gcard" data-g="balloon"><span class="e">🎈</span><b>غبارے پھوڑو</b><small>آواز سنو اور صحیح حرف والا غبارہ پھوڑو</small></button>
+   <button class="gcard" data-g="picture"><span class="e">🖼️</span><b>تصویر کا حرف</b><small>تصویر دیکھو، بتاؤ یہ کس حرف سے شروع ہوتی ہے</small></button>
+   <button class="gcard" data-g="find"><span class="e">🔍</span><b>لفظ میں ڈھونڈو</b><small>ملے ہوئے لفظ میں چھپا ہوا حرف ڈھونڈو</small></button>
+  </div>
+  <p class="hint" style="margin-top:14px">کھیل میں وہی حروف آتے ہیں جو "حروف" والے صفحے پر چنے گئے سبق تک ہیں۔</p>
+ </div>
+ <div class="arena" id="arena" hidden>
+  <div class="ghead"><button class="btn" id="gBack">✖ بند</button><div class="dots" id="dots"></div><button class="btn sun" id="gRepeat">🔊 پھر سنو</button></div>
+  <div id="gBody"></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+ </div>
+</section>
+
+<style>
+.prizeTop{background:var(--sky);color:#fff;border-radius:32px;padding:20px;text-align:center}
+.prizeTop .n{font-size:64px;font-weight:700;line-height:1.3;color:var(--sun)}
+.bar{height:22px;background:rgba(255,255,255,.2);border-radius:20px;overflow:hidden;margin:8px auto;max-width:420px}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:20px}
+.stick{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;margin:16px 0}
+.stick div{background:var(--card);border-radius:20px;aspect-ratio:1;display:grid;place-items:center;font-size:44px;box-shadow:0 5px 0 var(--line)}
+.stick div.lock{filter:grayscale(1);opacity:.3}
+.path{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card);border-radius:24px;padding:14px;margin:16px 0;text-align:center}
+.path div{flex:1;font-size:16px}.path div b{display:block;font-size:40px;line-height:1.3}
+.path i{font-style:normal;font-size:24px;color:var(--soft)}
+.card2{background:var(--card);border-radius:24px;padding:16px 18px;margin-top:14px;box-shadow:0 5px 0 var(--line)}
+.card2 h3{margin:0 0 6px;font-size:22px}
+.card2 ul{margin:0;padding-inline-start:20px;font-size:17px}
+.namebox{display:flex;gap:8px;flex-wrap:wrap}
+.namebox input{flex:1;min-width:160px;font:inherit;font-size:18px;border:2px solid var(--line);border-radius:16px;padding:8px 14px;background:var(--bg);color:var(--ink);min-height:52px}
+</style>
+<section class="view" id="v-prize" hidden>
+ <div class="prizeTop">
+  <div class="ur" style="font-size:22px" id="pHello">تمہارے ستارے</div>
+  <div class="n">⭐ <span id="pStars">0</span></div>
+  <div class="bar"><i id="pBar"></i></div>
+  <div id="pNext" style="font-size:16px"></div>
+ </div>
+ <h3 class="ur" style="margin:18px 0 0">میرے اسٹیکر</h3>
+ <div class="stick" id="stickers"></div>
+ <div class="path">
+  <div><b>📗</b>قاعدہ</div><i>←</i><div><b>📘</b>ناظرہ</div><i>←</i><div><b>📖</b>قرآنِ پاک</div>
+ </div>
+ <div class="card2">
+  <h3 class="ur">💛 ہر حرف پر نیکی</h3>
+  <p style="margin:0">ہمارے پیارے نبی ﷺ نے فرمایا کہ جو قرآن کا ایک حرف پڑھے اسے ایک نیکی ملتی ہے، اور ایک نیکی دس نیکیوں کے برابر ہے (ترمذی)۔ آج تم جو حرف سیکھ رہے ہو، کل انہی سے قرآن پڑھو گے ان شاء اللہ!</p>
+ </div>
+ <div class="card2">
+  <h3 class="ur">بچے کا نام</h3>
+  <div class="namebox"><input id="nameIn" placeholder="نام لکھیں" maxlength="20"><button class="btn teal" id="nameSave">محفوظ کریں</button></div>
+ </div>
+ <div class="card2">
+  <h3 class="ur">والدین کے لیے</h3>
+  <ul>
+   <li>روزانہ صرف 10 منٹ — ایک سبق (5 حروف)۔ 10 منٹ بعد ایپ خود آرام کا کہے گی۔</li>
+   <li>پہلے حرف سنوائیں، پھر تصویر دکھائیں، پھر بچے سے بلوائیں۔ "اب میں بولوں" دبا کر اسے کوشش پر شاباش دیں — صحیح تلفظ کا دباؤ نہ ڈالیں۔</li>
+   <li>جب 5 حروف پکے ہو جائیں تو "شکلیں" اور "الفاظ" کھولیں تاکہ وہ ملے ہوئے حروف بھی پہچانے۔</li>
+   <li>بولنے میں مشکل ہو تو انگلی رکھ کر حرف دکھانا بھی کافی ہے — پہچاننا ہی پڑھنے کی پہلی سیڑھی ہے۔</li>
+  </ul>
+  <div class="row" style="justify-content:flex-start"><button class="btn coral" id="resetBtn">ستارے صفر کریں</button></div>
+ </div>
+</section>
+</main>
+
+<style>
+.over{position:fixed;inset:0;background:rgba(20,20,60,.75);display:grid;place-items:center;z-index:20;padding:16px}
+.over[hidden]{display:none}
+.obox{background:var(--card);border-radius:32px;padding:24px;text-align:center;max-width:420px;width:100%;animation:bounce .6s}
+.obox .e{font-size:90px;line-height:1.2}
+.obox h2{margin:6px 0;font-size:30px;line-height:1.8}
+.conf{position:fixed;top:-20px;width:12px;height:18px;z-index:30;animation:fall 1.8s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+<div class="over" id="over" hidden><div class="obox"><div class="e" id="oE">🌟</div><h2 class="ur" id="oT"></h2><p id="oP"></p><div class="row" id="oBtns"></div></div></div>
+
+<script>
+{
+const ZWJ='‍';
+// [letter, Arabic name (spoken), Urdu name, example word, picture, Urdu meaning]
+const L=[
+['ا','أَلِف','الف','أَسَد','🦁','شیر'],['ب','بَاء','با','بَطَّة','🦆','بطخ'],['ت','تَاء','تا','تُفَّاح','🍎','سیب'],['ث','ثَاء','ثا','ثَعْلَب','🦊','لومڑی'],['ج','جِيم','جیم','جَمَل','🐪','اونٹ'],
+['ح','حَاء','حا','حِصَان','🐴','گھوڑا'],['خ','خَاء','خا','خُبْز','🍞','روٹی'],['د','دَال','دال','دُبّ','🐻','ریچھ'],['ذ','ذَال','ذال','ذُرَة','🌽','مکئی'],['ر','رَاء','را','رِيشَة','🪶','پَر'],
+['ز','زَاي','زا','زَرَافَة','🦒','زرافہ'],['س','سِين','سین','سَمَك','🐟','مچھلی'],['ش','شِين','شین','شَمْس','☀️','سورج'],['ص','صَاد','صاد','صَقْر','🦅','باز'],['ض','ضَاد','ضاد','ضِفْدَع','🐸','مینڈک'],
+['ط','طَاء','طا','طَائِرَة','✈️','ہوائی جہاز'],['ظ','ظَاء','ظا','ظَرْف','✉️','لفافہ'],['ع','عَيْن','عین','عِنَب','🍇','انگور'],['غ','غَيْن','غین','غَزَال','🦌','ہرن'],['ف','فَاء','فا','فِيل','🐘','ہاتھی'],
+['ق','قَاف','قاف','قَمَر','🌙','چاند'],['ك','كَاف','کاف','كِتَاب','📖','کتاب'],['ل','لَام','لام','لَيْمُون','🍋','لیموں'],['م','مِيم','میم','مَوْز','🍌','کیلا'],['ن','نُون','نون','نَحْلَة','🐝','شہد کی مکھی'],
+['و','وَاو','واؤ','وَرْدَة','🌹','گلاب'],['ه','هَاء','ہا','هَدِيَّة','🎁','تحفہ'],['ء','هَمْزَة','ہمزہ','سَمَاء','☁️','آسمان (ء آخر میں)'],['ي','يَاء','یا','يَد','✋','ہاتھ']];
+const G=[[0,5],[5,10],[10,15],[15,20],[20,25],[25,29]];
+const W=[
+[['ق','ا','ل'],'قَالَ','💬','اُس نے کہا'],[['ب','ا','ب'],'بَاب','🚪','دروازہ'],[['ق','ل','م'],'قَلَم','✏️','قلم'],[['ن','و','ر'],'نُور','💡','روشنی'],
+[['ب','ي','ت'],'بَيْت','🏠','گھر'],[['ش','م','س'],'شَمْس','☀️','سورج'],[['ق','م','ر'],'قَمَر','🌙','چاند'],[['س','م','ك'],'سَمَك','🐟','مچھلی'],
+[['ج','م','ل'],'جَمَل','🐪','اونٹ'],[['ع','ل','م'],'عِلْم','📚','علم'],[['ك','ت','ب'],'كَتَبَ','✍️','اُس نے لکھا'],[['ف','ي','ل'],'فِيل','🐘','ہاتھی'],
+[['و','ر','د'],'وَرْد','🌹','پھول'],[['خ','ب','ز'],'خُبْز','🍞','روٹی'],[['ن','ح','ل'],'نَحْل','🐝','شہد کی مکھیاں'],[['ذ','ه','ب'],'ذَهَب','🪙','سونا'],
+[['ص','ب','ر'],'صَبْر','🤲','صبر'],[['م','ح','م','د'],'مُحَمَّد','💚','ہمارے نبی ﷺ کا نام']];
+const COL=['#ff6b6b','#2f7de1','#14a38b','#9b4fd1','#f08a1c'];
+const NONJ='اأدذرزوء';
+const $=id=>document.getElementById(id);
+const idx=ch=>L.findIndex(x=>x[0]===ch);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---- saved state ----
+let S={stars:0,name:'',group:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('qaida')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('qaida',JSON.stringify(S))}catch(e){}};
+
+// ---- voice ----
+let arV=null;
+const CAP=window.Capacitor,NT=CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.Plugins&&CAP.Plugins.TextToSpeech;
+function pickV(){try{const vs=speechSynthesis.getVoices();arV=vs.find(v=>/^ar[-_]SA/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null;$('voiceNote').hidden=!!arV||!vs.length}catch(e){}}
+if(NT){NT.isLanguageSupported({lang:'ar-SA'}).then(r=>{if(!r.supported){$('voiceNote').hidden=false;$('voiceFix').hidden=false}}).catch(()=>{});
+ $('voiceFix').onclick=()=>NT.openInstall().catch(()=>{})}
+else{try{pickV();speechSynthesis.onvoiceschanged=pickV;setTimeout(()=>{pickV();if(!arV)$('voiceNote').hidden=false},2500)}catch(e){$('voiceNote').hidden=false}}
+function speak(t,rate=.7){
+ if(NT){NT.stop().catch(()=>{}).then(()=>NT.speak({text:t,lang:'ar-SA',rate:rate+.1,pitch:1,volume:1,category:'ambient'})).catch(()=>{});return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(arV)u.voice=arV;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+
+// ---- sounds ----
+let ac=null;
+function tone(fs,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+i*d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*d+d*1.8);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*d);o.stop(ac.currentTime+i*d+d*2)})}catch(e){}}
+const good=()=>tone([660,880,1175]),soft=()=>tone([330,262],.15);
+
+function addStar(n=1){S.stars+=n;save();$('starN').textContent=S.stars;renderPrize()}
+function confetti(){for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=rnd([...COL,'#ffc93c']);c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+const PRAISE=['شاباش!','زبردست!','ماشاءاللہ!','بہت خوب!','واہ واہ!'];
+const nm=()=>S.name?' '+S.name:'';
+
+// ---- shaping helper: each letter its own span, joined correctly ----
+function joined(letters,{colors=false,buttons=false}={}){
+ return letters.map((ch,i)=>{
+  const prev=i>0&&!NONJ.includes(letters[i-1])&&ch!=='ء';
+  const next=i<letters.length-1&&!NONJ.includes(ch)&&letters[i+1]!=='ء';
+  const t=(prev?ZWJ:'')+ch+(next?ZWJ:'');
+  const st=colors?` style="color:${COL[i%COL.length]}"`:'';
+  return buttons?`<button data-i="${i}"${st}>${t}</button>`:`<span data-i="${i}"${st}>${t}</span>`}).join('')}
+const forms=ch=>NONJ.includes(ch)?[ch,ch,ZWJ+ch,ZWJ+ch]:[ch,ch+ZWJ,ZWJ+ch+ZWJ,ZWJ+ch];
+
+// ---- tabs ----
+function show(v){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);if(v!=='games')closeGame()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+// ---- letters ----
+let cur=G[S.group][0];const said=new Set();
+function renderChips(){$('groupChips').innerHTML=G.map((g,i)=>`<button class="chip" aria-pressed="${i===S.group}" data-g="${i}">سبق ${i+1} <b class="ar">${L.slice(g[0],g[1]).map(x=>x[0]).join(' ')}</b></button>`).join('');
+ $('groupChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.group=+b.dataset.g;save();cur=G[S.group][0];renderChips();renderLetter()})}
+function renderLetter(){const x=L[cur],g=G[S.group];
+ $('bigL').innerHTML=x[0]+`<span class="nm ur">${x[2]}</span>`;$('bigEmo').textContent=x[4];$('bigWord').textContent=x[3];$('bigMean').textContent=x[5];
+ $('talkMsg').classList.remove('show');
+ $('miniGrid').innerHTML=L.slice(g[0],g[1]).map((y,i)=>`<button class="ar ${g[0]+i===cur?'on':''}" data-i="${g[0]+i}">${y[0]}</button>`).join('');
+ $('miniGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;renderLetter();speak(L[cur][1])})}
+$('bigL').onclick=()=>{speak(L[cur][1]);const b=$('bigL');b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce')};
+$('bigEmo').onclick=$('bigWord').onclick=()=>speak(L[cur][3]);
+$('nextL').onclick=()=>{const g=G[S.group];cur=cur+1>=g[1]?g[0]:cur+1;renderLetter();speak(L[cur][1])};
+$('prevL').onclick=()=>{const g=G[S.group];cur=cur-1<g[0]?g[1]-1:cur-1;renderLetter();speak(L[cur][1])};
+$('sayIt').onclick=()=>{const m=$('talkMsg');m.classList.remove('show');void m.offsetWidth;
+ if(!said.has(cur)){said.add(cur);addStar();good();m.textContent=rnd(PRAISE)+nm()+' تم نے "'+L[cur][2]+'" بولا ⭐'}else{m.textContent='بہت اچھے! ایک بار اور بولو: '+L[cur][2]}
+ m.classList.add('show')};
+
+// ---- forms ----
+let fsel=1;
+function renderForms(){$('formPick').innerHTML=L.map((y,i)=>`<button class="ar ${i===fsel?'on':''}" data-i="${i}">${y[0]}</button>`).join('');
+ $('formPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{fsel=+b.dataset.i;renderForms();speak(L[fsel][1])});
+ const ch=L[fsel][0],f=forms(ch),lab=['اکیلا','شروع میں','درمیان میں','آخر میں'];
+ const ex=[[ch],[ch,'ا'],['ب',ch,'ا'],['ب',ch]].map(a=>a.map((c,j)=>c===ch?`<span class="hl">${joined(a).split('</span>')[j].replace(/<span[^>]*>/,'')}</span>`:joined(a).split('</span>')[j].replace(/<span[^>]*>/,'')).join(''));
+ $('formCards').innerHTML=f.map((s,i)=>`<div class="fcard"><button class="f ar" data-i="${i}">${s}</button><div class="t">${lab[i]}</div><div class="ex ar">${ex[i]}</div></div>`).join('');
+ $('formCards').querySelectorAll('.f').forEach(b=>b.onclick=()=>speak(L[fsel][1]));
+ $('formNote').hidden=!NONJ.includes(ch);$('formNote').textContent='یاد رکھو: "'+L[fsel][2]+'" اپنے بعد والے حرف سے نہیں ملتا، صرف پہلے والے سے ملتا ہے۔ اس لیے اس کی شکل زیادہ نہیں بدلتی!'}
+
+// ---- words ----
+let wsel=0;
+function renderWords(){$('wordList').innerHTML=W.map((w,i)=>`<button aria-pressed="${i===wsel}" data-i="${i}">${joined(w[0])}</button>`).join('');
+ $('wordList').querySelectorAll('button').forEach(b=>b.onclick=()=>{wsel=+b.dataset.i;renderWords();speak(W[wsel][1])});
+ const w=W[wsel];$('wEmo').textContent=w[2];$('wMean').textContent=w[3];$('wBig').innerHTML=joined(w[0],{colors:true});$('wBig').classList.add('plain');$('pieces').innerHTML=''}
+$('wBig').onclick=()=>speak(W[wsel][1]);
+$('splitBtn').onclick=()=>{const w=W[wsel];$('wBig').classList.remove('plain');
+ $('pieces').innerHTML=w[0].map((c,i)=>`<button data-i="${i}" style="color:${COL[i%COL.length]};animation-delay:${i*.15}s">${c}<small class="ur">${L[idx(c)][2]}</small></button>`).join('');
+ $('pieces').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;speak(L[idx(w[0][i])][1]);const s=$('wBig').querySelector(`[data-i="${i}"]`);s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),900)})};
+$('readSlow').onclick=()=>{const w=W[wsel];$('splitBtn').onclick();w[0].forEach((c,i)=>setTimeout(()=>{speak(L[idx(c)][1]);const s=$('wBig').querySelector(`[data-i="${i}"]`);s&&s.classList.add('flash');setTimeout(()=>s&&s.classList.remove('flash'),900)},i*1300));setTimeout(()=>speak(w[1]),w[0].length*1300+200)};
+
+// ---- games ----
+let gm=null,qn=0,hits=0,ans=null,firstTry=true,sayQ=()=>{};
+const pool=()=>L.slice(0,G[S.group][1]).filter(x=>x[0]!=='ء');
+function closeGame(){$('arena').hidden=true;$('gameMenu').hidden=false;gm=null}
+document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{gm=b.dataset.g;qn=0;hits=0;$('gameMenu').hidden=true;$('arena').hidden=false;nextQ()});
+$('gBack').onclick=closeGame;$('gRepeat').onclick=()=>sayQ();
+function dots(){$('dots').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<qn?'ok':i===qn?'now':''}"></i>`).join('')}
+function opts(n,correct){const p=pool().filter(x=>x[0]!==correct[0]);return shuf([correct,...shuf(p).slice(0,Math.min(n-1,p.length))])}
+function nextQ(){if(qn>=5)return endGame();dots();firstTry=true;$('fb').textContent='';const B=$('gBody');
+ if(gm==='balloon'){ans=rnd(pool());const o=opts(4,ans);
+  B.innerHTML=`<p class="q ur">سنو! کون سا حرف بولا؟ اس کا غبارہ پھوڑو 🎈</p><div class="sky2">${o.map((x,i)=>`<button class="ball ar" data-c="${x[0]}" style="right:${6+i*(88/o.length)}%;background:${COL[i%5]};animation-delay:${i*.4}s">${x[0]}</button>`).join('')}</div>`;
+  sayQ=()=>speak(ans[1]);
+  B.querySelectorAll('.ball').forEach(b=>b.onclick=()=>check(b,b.dataset.c===ans[0],()=>b.classList.add('popd')))}
+ else if(gm==='picture'){ans=rnd(pool().filter(x=>x[0]!=='ا'));const o=opts(3,ans);
+  B.innerHTML=`<p class="q ur">یہ کیا ہے؟ یہ کس حرف سے شروع ہوتا ہے؟</p><button class="ar" id="gPic" style="font-size:110px;background:none;line-height:1.3">${ans[4]}</button><div class="ar" style="font-size:34px;font-weight:700">${ans[3]}</div><div class="opts ar">${o.map(x=>`<button data-c="${x[0]}">${x[0]}</button>`).join('')}</div>`;
+  sayQ=()=>speak(ans[3]);$('gPic').onclick=sayQ;
+  B.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>check(b,b.dataset.c===ans[0]))}
+ else{const okW=W.filter(w=>w[0].every(c=>idx(c)<G[S.group][1]));const w=rnd(okW.length>=3?okW:W);const t=rnd(w[0]);ans=L[idx(t)];
+  B.innerHTML=`<p class="q ur">یہ حرف لفظ میں کہاں ہے؟ اس پر ٹیپ کرو!</p><div class="target ar">${t}</div><div class="fword ar">${joined(w[0],{buttons:true})}</div><div class="wmeta">${w[2]} ${w[3]}</div>`;
+  sayQ=()=>speak(ans[1]);
+  B.querySelectorAll('.fword button').forEach(b=>b.onclick=()=>check(b,w[0][+b.dataset.i]===t,null,w[1]))}
+ setTimeout(sayQ,300)}
+function check(el,ok,fx,word){
+ if(ok){el.classList.add('right');fx&&fx();good();if(firstTry){hits++;addStar()}qn++;$('fb').style.color='var(--teal)';$('fb').textContent=rnd(PRAISE)+' '+(firstTry?'⭐':'');speak(word||ans[1]);B_lock();setTimeout(nextQ,1500)}
+ else{firstTry=false;soft();el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');$('fb').style.color='var(--coral)';$('fb').textContent='کوئی بات نہیں! پھر سے سنو 🙂';setTimeout(sayQ,500)}}
+function B_lock(){$('gBody').querySelectorAll('button').forEach(b=>b.disabled=true)}
+function endGame(){dots();confetti();tone([523,659,784,1047],.14);
+ overlay('🏆','شاباش'+nm()+'!',`تم نے 5 میں سے ${hits} پہلی بار میں صحیح کیے اور ${hits} ستارے جیتے!`,[['ایک اور کھیلو','sun',()=>{qn=0;hits=0;nextQ()}],['تھوڑا آرام','',closeGame]])}
+
+// ---- overlay ----
+function overlay(e,t,p,btns){$('oE').textContent=e;$('oT').textContent=t;$('oP').textContent=p;$('oBtns').innerHTML='';
+ btns.forEach(([l,c,f])=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=l;b.onclick=()=>{$('over').hidden=true;f&&f()};$('oBtns').appendChild(b)});$('over').hidden=false}
+
+// ---- break reminder after 10 minutes ----
+setInterval(()=>{if(document.visibilityState==='visible')overlay('🧃','تھوڑا آرام کر لو!','تم نے 10 منٹ خوب محنت کی۔ پانی پیو، تھوڑا گھومو، پھر واپس آنا۔',[['میں واپس آ گیا!','teal',null]])},10*60*1000);
+
+// ---- prize ----
+const STK=['🦁','🚀','🌈','🐢','🍦','🦋','⚽','🐬','🏰','🎨','🦄','🌟','🚂','🍉','🐼','🏆'];
+function renderPrize(){$('pStars').textContent=S.stars;const got=Math.floor(S.stars/5),r=S.stars%5;
+ $('pBar').style.width=(r/5*100)+'%';$('pNext').textContent=got>=STK.length?'تم نے سارے اسٹیکر جیت لیے! ماشاءاللہ 🎉':`اگلا اسٹیکر جیتنے کے لیے ${5-r} ستارے اور!`;
+ $('stickers').innerHTML=STK.map((s,i)=>`<div class="${i<got?'':'lock'}">${i<got?s:'🔒'}</div>`).join('');
+ $('pHello').textContent=S.name?S.name+' کے ستارے':'تمہارے ستارے';
+ $('hello').textContent=S.name?`السلام علیکم ${S.name}! آؤ حروف سیکھیں`:'آؤ مل کر عربی کے حروف سیکھیں!';
+ if(S.stars>0&&S.stars%5===0&&got<=STK.length&&renderPrize.last!==S.stars&&renderPrize.ready){renderPrize.last=S.stars;setTimeout(()=>{confetti();overlay(STK[got-1],'نیا اسٹیکر!','تم نے 5 ستارے پورے کر لیے۔ انعام والے صفحے پر دیکھو!',[['واہ!','sun',null]])},1600)}}
+$('nameSave').onclick=()=>{S.name=$('nameIn').value.trim().slice(0,20);save();renderPrize();good()};
+$('resetBtn').onclick=()=>overlay('❓','ستارے صفر کریں؟','سارے ستارے اور اسٹیکر ختم ہو جائیں گے۔',[['ہاں، صفر کریں','coral',()=>{S.stars=0;save();$('starN').textContent=0;renderPrize()}],['نہیں','',null]]);
+
+$('nameIn').value=S.name;$('starN').textContent=S.stars;
+renderChips();renderLetter();renderForms();renderWords();renderPrize();renderPrize.ready=true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "appId": "com.family.noraniqaida",
+  "appName": "نورانی قاعدہ",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

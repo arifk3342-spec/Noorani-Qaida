@@ -1,0 +1,21 @@
+{
+  "name": "noorani-qaida",
+  "version": "1.0.0",
+  "description": "Noorani Qaida app for kids (Urdu)",
+  "main": "index.js",
+  "scripts": {
+    "sync": "cap sync android",
+    "apk": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "@fontsource/noto-nastaliq-urdu": "^5.3.1"
+  }
+}

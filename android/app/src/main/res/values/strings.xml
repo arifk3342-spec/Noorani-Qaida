@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">نورانی قاعدہ</string>
+    <string name="title_activity_main">نورانی قاعدہ</string>
+    <string name="package_name">com.family.noraniqaida</string>
+    <string name="custom_url_scheme">com.family.noraniqaida</string>
+</resources>
