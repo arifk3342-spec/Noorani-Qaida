@@ -1,4 +1,6 @@
-# نورانی قاعدہ — Android App
+# حرف دوست (Harf Dost) — Noorani Qaida Android App
+
+© 2026 Arif. All rights reserved.
 
 An Android app that teaches children the Noorani Qaida letters, with games and rewards. It works **without internet** after installation. The Arabic fonts are built in, and pronunciation uses the phone's own Arabic voice.
 
